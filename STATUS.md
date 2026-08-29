@@ -19,7 +19,8 @@ to a work laptop that appears to be tolerable.
 | Image noise in general is a trigger | Medium | Subjective; "start menu text looks bad" |
 | On-screen motion is an independent trigger from flicker | Medium-high | Blue Prince camera motion vs. static-camera animation |
 | The work laptop is genuinely tolerable | **Low-medium** | Possibly wishful thinking; never blind-tested |
-| We have no *validated* instrument | High | PWM is measurable; dithering and "image noise" are not, and no method has yet been shown to separate a known-good device from a known-bad one. See [constraints](context/constraints.md#the-measurement-gap) |
+| We have no *validated* instrument | High | No method has yet been shown to separate a known-good device from a known-bad one. See [constraints](context/constraints.md#the-measurement-gap) |
+| There are probably **several independent causes**, each sufficient on its own | Medium | Software-only iPhone regression, plus the motion result, cannot share one mechanism. Drives the whole testing strategy — see [instrument-validation](protocols/instrument-validation.md) |
 | **The difference lives in the source computer, not the monitor, cable, or desk** | **Medium** | Swap test with everything else fixed — [observation](observations/2026-08-29-computer-swap-fixed-monitor.md); explicitly "not 100% trusted" |
 | Cable and port choice matter | Low | Varied, no obvious difference noticed |
 | Root cause is post-traumatic / cervicogenic, screens are an aggravator | High | Injury history, PT and Botox responsiveness |
@@ -40,13 +41,16 @@ move. It is unblinded and of unknown repetition count, so it is a strong lead, n
 
 ## Currently active
 
-Nothing yet, but the **first concrete test is ready to run**: read the link parameters off both
-machines per [protocols/reading-link-parameters.md](protocols/reading-link-parameters.md), then
-apply [interventions/proposed/match-link-parameters.md](interventions/proposed/match-link-parameters.md).
+**Matt, as of 2026-08-29:**
 
-This is a good first demonstration of the whole method because it iterates at **zero pain cost**
-— "the Start menu text looks bad" is visible to Matt, so the loop of change-a-setting,
-re-photograph-the-text, compare needs no exposure at all.
+1. Running the [display settings worksheet](protocols/worksheets/display-settings-worksheet.md)
+   on both computers attached to the relatively-good monitor.
+2. Then filling in the recorded-but-not-yet-written-down data into
+   [context/open-questions.md](context/open-questions.md).
+
+Both are zero-pain. The worksheet feeds
+[interventions/proposed/match-link-parameters.md](interventions/proposed/match-link-parameters.md),
+which then iterates at zero cost too, because "the Start menu text looks bad" is visible to Matt.
 
 ## Immediate next steps
 
@@ -56,20 +60,34 @@ re-photograph-the-text, compare needs no exposure at all.
 2. **Objective baseline, no human exposure required:** capture rolling-shutter video of
    every screen we own using the protocol in
    [protocols/rolling-shutter-pwm-test.md](protocols/rolling-shutter-pwm-test.md).
-3. **Read the link parameters off both machines — the clear top technical priority.** Colour
-   format, quantisation range, bit depth, HDR/ACM. Zero pain, an afternoon, GUI only.
-   **Print [protocols/worksheets/display-settings-worksheet.md](protocols/worksheets/display-settings-worksheet.md)
-   and fill one in per machine**, then act on
-   [interventions/proposed/match-link-parameters.md](interventions/proposed/match-link-parameters.md).
-4. **Validate the rolling-shutter method** by pointing it at the Moto G and the post-iOS-26
-   iPhone — [protocols/instrument-validation.md](protocols/instrument-validation.md). Zero pain,
-   we own both devices, and it tells us whether our main cheap instrument can see the effect at
-   all. Can be done in parallel with the above.
-5. **Get the panel model of the returned laptop** from sweetie's records (question B2). A panel
-   model is enough to look up published PWM figures and native bit depth — potentially a
-   specific finding from a device we no longer own.
+3. **Validate the rolling-shutter method** against the anchors —
+   [protocols/instrument-validation.md](protocols/instrument-validation.md). Zero pain, we own
+   every device. The Pixel 8 (obvious PWM, rates below 3) is a positive control: a method that
+   cannot flag it is broken.
+4. **Get the panel model of the returned laptop** from sweetie's records (question B2). A panel
+   model is enough to look up published PWM figures and native bit depth — a specific finding
+   from a device we no longer own.
+5. **Confirm the comfort ratings with sweetie directly** (question A8). The current numbers are
+   Matt's recollection of their experience; a disagreement would itself be informative.
 6. **Then, and only then**, spend subjective test budget on the highest-expected-value
    intervention.
+
+## Calibration
+
+Comfort scale, 0–10, **higher is better** — see
+[protocols/subjective-rating-scale.md](protocols/subjective-rating-scale.md). Anchors as of
+2026-08-29:
+
+| Device | Rating |
+| --- | --- |
+| Moto G 2025 | 9 – 9.5 (our ceiling; nothing better found) |
+| iPhone before iOS 26 | 8 – 9 |
+| iPhone after iOS 26 | 4 – 5 |
+| Pixel 8 | below 3 (obvious PWM) |
+| Matt's laptop | unknown, [3, 10] |
+
+The mid-scale entries matter most: a device at 4–5 is unusable but **not obviously broken on a
+short trial.** Brief exposure cannot clear a device.
 
 ## Known dead ends
 

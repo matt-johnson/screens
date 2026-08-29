@@ -2,8 +2,10 @@
 
 - **Type:** phone
 - **Status:** in use — sweetie's daily driver
-- **Verdict:** good
+- **Verdict:** good — **9 to 9.5** on the comfort scale (higher is better)
 - **Verdict confidence:** high
+- **Note:** "not obvious we have anything better." This is effectively our ceiling, so the
+  realistic target for other devices is *matching* it, not beating it.
 
 ## Why this entry matters
 

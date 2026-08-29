@@ -2,8 +2,8 @@
 
 - **Type:** laptop
 - **Status:** in use — Matt's machine; **not a device sweetie has used much**
-- **Verdict:** unknown
-- **Verdict confidence:** n/a — never properly tested with sweetie
+- **Verdict:** unknown — somewhere in **[3, 10]** on the comfort scale, and no better resolved
+- **Verdict confidence:** n/a — never used by sweetie for any extended period
 - **Owner:** Matt
 
 ## Why it has an entry
@@ -15,8 +15,9 @@ environment, so it is the natural place to develop and validate anything in `scr
 before it is taken near the machines under investigation. The dump script was verified here on
 2026-08-29.
 
-**Potentially significant:** it is an **OLED that reportedly does not bother sweetie much**,
-which is surprising and worth understanding.
+**Possibly interesting:** it is an OLED, and OLED normally means low-frequency per-pixel PWM —
+usually a worst case. All we actually know is that it was **not an active disaster** during
+brief use. That is a much weaker claim than "it's fine", and is treated as such below.
 
 ## Identity
 
@@ -52,9 +53,9 @@ recollection, not a measurement, and "does not seem to be particularly bad" is n
   anchor for [instrument validation](../../protocols/instrument-validation.md) *if* a subjective
   verdict is ever established.
 - **Find the actual panel spec.** `SDC414D` is enough to search for published PWM measurements.
-- **Do not assume it is fine.** It has not been used extensively by sweetie, so "seems okay"
-  carries little weight. If it were to test well under real use, that would be a genuinely
-  valuable result — but it needs a real test, not an impression.
+- **Do not assume it is fine.** "Seems okay briefly" carries very little weight, for the reason
+  above. If it were to test well under sustained use that would be a valuable result — but it
+  needs a real test, and that costs exposure, so it should queue behind the zero-pain work.
 
 ## Related
 

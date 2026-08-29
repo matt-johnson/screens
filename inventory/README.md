@@ -44,16 +44,19 @@ us buying the same thing twice or forgetting that we already rejected something.
 
 ## Current devices
 
+Comfort ratings are 0–10, **higher is better** — see
+[../protocols/subjective-rating-scale.md](../protocols/subjective-rating-scale.md).
+
 | Device | Role | Verdict |
 | --- | --- | --- |
 | [work-laptop.md](devices/work-laptop.md) | Reference "good" computer | tolerable (unverified) |
 | [personal-laptop-same-model.md](devices/personal-laptop-same-model.md) | Rejected and **returned** — control no longer available | bad |
 | [desktop-iris-xe.md](devices/desktop-iris-xe.md) | The machine we're trying to fix | bad |
 | [external-monitor.md](devices/external-monitor.md) | Deliberately chosen low-flicker | tolerable |
-| [phone-moto-g-2025.md](devices/phone-moto-g-2025.md) | Daily driver; our clearest positive | good |
-| [phone-iphone-lcd.md](devices/phone-iphone-lcd.md) | Good → unusable after iOS 26; **cannot downgrade** | bad |
-| [matt-laptop-oled.md](devices/matt-laptop-oled.md) | Matt's machine; OLED, reportedly not bad — untested | unknown |
-| [instrument-pixel-8.md](devices/instrument-pixel-8.md) | Rolling-shutter flicker camera | instrument |
+| [phone-moto-g-2025.md](devices/phone-moto-g-2025.md) | Daily driver; our ceiling | **9–9.5** |
+| [phone-iphone-lcd.md](devices/phone-iphone-lcd.md) | 8–9 → **4–5** after iOS 26; cannot downgrade | **4–5** |
+| [matt-laptop-oled.md](devices/matt-laptop-oled.md) | Matt's machine; OLED, barely used by sweetie | unknown, **[3–10]** |
+| [instrument-pixel-8.md](devices/instrument-pixel-8.md) | Rolling-shutter camera; also our floor anchor (obvious PWM) | instrument / **<3** |
 | [instrument-opple-light-master.md](devices/instrument-opple-light-master.md) | Flicker meter (not yet acquired) | instrument |
 
 Copy [_template-device.md](_template-device.md) to add one.

@@ -1,8 +1,9 @@
 # Pixel 8 — rolling-shutter flicker camera
 
-- **Type:** instrument (also a phone, but listed here for its measurement role)
+- **Type:** instrument, and separately a **known-bad anchor device**
 - **Status:** in use
 - **Owner:** Matt
+- **Verdict as a screen:** **below 3** on the comfort scale — very obvious PWM
 
 ## What it can measure
 
@@ -24,11 +25,17 @@ temporal modulation as **dark banding rolling through the frame**. Good for:
 Treat it as a **detector, not a meter**. Its output is "there is flicker here" and "this looks
 worse than that under identical settings" — never a number to quote.
 
+## Double role: it is also our floor anchor
+
+The Pixel 8's own screen rates **below 3**, with a **known mechanism** (obvious PWM). That makes
+it the positive control for flicker detection: **any method that cannot flag the Pixel 8 is
+broken**, as distinct from merely covering a different axis. See
+[../../protocols/instrument-validation.md](../../protocols/instrument-validation.md).
+
 ## Important caveat
 
-The Pixel 8's own OLED screen is itself a likely trigger and must not be used for reviewing
-footage in front of sweetie. Review footage on a known-tolerable screen or transfer it to a
-computer.
+The Pixel 8's own screen is itself a strong trigger and must not be used for reviewing footage
+in front of sweetie. Review footage on a known-tolerable screen or transfer it to a computer.
 
 ## Validation status: UNTESTED
 

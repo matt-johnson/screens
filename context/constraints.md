@@ -46,12 +46,13 @@ is precisely the expensive one.
 ### What follows from this
 
 1. **Do not treat a clean instrument reading as a pass.** "No flicker detected" means "not this
-   mechanism", not "this screen is fine".
-2. **Actively work on closing the gap.** Any device where subjective response is known is an
-   opportunity to check whether a measurement tracks it. The Moto G (good) and the post-iOS-26
-   iPhone (bad) are the two anchors we have; measuring both is how we find out whether any
-   metric we can capture separates them. **If a metric cannot separate those two, it is not
-   the metric we need.**
+   mechanism", not "this screen is fine". More precisely: **an instrument can condemn a device
+   but never clear one**, because there are probably several independent sufficient causes. See
+   [../protocols/instrument-validation.md](../protocols/instrument-validation.md).
+2. **Build a battery, not a metric.** Do not look for the one measurement that predicts the
+   response. Accumulate cheap screens, each covering one variable, and require a candidate to
+   pass all of them. A test covering four of five causes would reject most bad devices for free
+   — enormously valuable — while still never certifying one as good.
 3. **Prefer differential tests over absolute ones.** We are much better placed to answer "what
    differs between these two configurations" than "is this configuration good", and the swap
    result gives us exactly that kind of question.

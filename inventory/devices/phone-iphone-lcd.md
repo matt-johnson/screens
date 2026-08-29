@@ -2,8 +2,11 @@
 
 - **Type:** phone
 - **Status:** still in our possession, permanently on iOS 26 — **cannot be downgraded**
-- **Verdict:** bad (was: tolerable, before iOS 26)
+- **Verdict:** **4 to 5** on the comfort scale, down from **8 to 9** before iOS 26
 - **Verdict confidence:** high
+- **Note:** a ~4-point drop on a 10-point scale from a software change on unchanged hardware.
+  Note also that 4–5 is *mid-scale*: bad enough to be unusable, but not obviously broken on a
+  short trial — which is why brief exposures cannot clear a device.
 
 ## Why this entry matters
 
