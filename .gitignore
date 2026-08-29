@@ -1,0 +1,17 @@
+# Raw video is too large for git — store outside the repo and record the location
+# and a checksum in the corresponding observation file (see 07-data/README.md).
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.MP4
+*.MOV
+
+# Large raw stills; commit representative frames deliberately with `git add -f`
+*.dng
+*.raw
+
+# OS cruft
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,29 @@
+# 02 — Observations
+
+Things that actually happened. The raw evidence layer.
+
+## Rules
+
+1. **One observation per file.** `YYYY-MM-DD-short-slug.md`.
+2. **Append-only in meaning.** Fix typos freely; never rewrite an observation to match a later
+   theory. If you later think it was misinterpreted, add an "Update" section with its own date.
+3. **Write it even if it seems trivial, anecdotal, or contradictory.** Contradictions are data.
+   The cost of writing one down is a minute; the cost of losing one is a repeated migraine.
+4. **Separate what happened from what you think it means.** Every template has a Facts section
+   and an Interpretation section. Keep them apart.
+5. **Record the confounds you know about**, especially: baseline migraine level that day, whether
+   the glasses were worn, ambient lighting, session length, and time of day.
+6. **Negative and null results count.** "Changed X, no difference noticed" is a real observation
+   and belongs here.
+
+## Retroactive observations
+
+Much of the useful history is currently only in Matt's memory. Writing those down now is
+encouraged — date the file with the *approximate date it happened*, not today, and set
+`Recorded: <today>` with a note about recall confidence.
+
+## Index
+
+*(none yet — this repo was just created)*
+
+Copy [_template-observation.md](_template-observation.md) to add one.
