@@ -25,14 +25,19 @@ Because a misconfigured display here is not a broken build but a migraine:
    so the reason is never separated from the action.
 6. Keep them dependency-light. Assume a fresh OS install with nothing extra.
 
+## Written
+
+| Script | Purpose |
+| --- | --- |
+| [`windows/dump-display-config.ps1`](windows/dump-display-config.ps1) | Read-only dump of display state: monitor identity and raw EDID, GPU driver versions, HDR/advanced-colour registry state, colour profile associations, ClearType and scaling, Intel driver key, display power settings. **Untested on Windows** — report errors rather than working around them. Does *not* capture negotiated colour format or bit depth; read those from the GUI per [`../protocols/reading-link-parameters.md`](../protocols/reading-link-parameters.md). |
+
 ## Wanted
 
 Not yet written; roughly in priority order:
 
 | Script | Purpose |
 | --- | --- |
-| `windows/dump-display-config.ps1` | Read-only dump of everything display-related: monitor EDID/panel IDs, driver versions, colour profiles, HDR/ACM state, refresh rate, ClearType, scaling, Intel graphics settings. **Needed for the config-diff intervention — highest priority.** |
-| `linux/dump-display-config.sh` | The Linux equivalent: EDID via `edid-decode`, `xrandr`/`wlr-randr` state, kernel modesetting parameters, compositor in use, GPU driver and dithering-related debug entries. |
+| `linux/dump-display-config.sh` | The Linux equivalent: EDID via `edid-decode`, `xrandr`/`wlr-randr` state including the `Broadcast RGB` and `max bpc` properties, kernel modesetting parameters, compositor in use, GPU driver. |
 | `linux/set-intel-dithering.sh` | Control Intel GPU dithering on Linux, with a documented revert. |
 | `analysis/frame-diff.py` | Frame-by-frame difference metrics on captured video — quantify how much of the frame changes between frames, to characterise the Blue Prince motion result. |
 | `analysis/flicker-from-video.py` | Extract per-row/per-frame luminance from rolling-shutter footage, to get more out of the Pixel 8 than eyeballing. |

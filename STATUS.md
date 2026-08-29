@@ -19,6 +19,7 @@ to a work laptop that appears to be tolerable.
 | Image noise in general is a trigger | Medium | Subjective; "start menu text looks bad" |
 | On-screen motion is an independent trigger from flicker | Medium-high | Blue Prince camera motion vs. static-camera animation |
 | The work laptop is genuinely tolerable | **Low-medium** | Possibly wishful thinking; never blind-tested |
+| We have no instrument known to correlate with the trigger | High | PWM is measurable; dithering and "image noise" are not. See [constraints](context/constraints.md#the-measurement-gap) |
 | **The difference lives in the source computer, not the monitor, cable, or desk** | **Medium** | Swap test with everything else fixed — [observation](observations/2026-08-29-computer-swap-fixed-monitor.md); explicitly "not 100% trusted" |
 | Cable and port choice matter | Low | Varied, no obvious difference noticed |
 | Root cause is post-traumatic / cervicogenic, screens are an aggravator | High | Injury history, PT and Botox responsiveness |
@@ -39,7 +40,13 @@ move. It is unblinded and of unknown repetition count, so it is a strong lead, n
 
 ## Currently active
 
-Nothing yet. The repo was just set up.
+Nothing yet, but the **first concrete test is ready to run**: read the link parameters off both
+machines per [protocols/reading-link-parameters.md](protocols/reading-link-parameters.md), then
+apply [interventions/proposed/match-link-parameters.md](interventions/proposed/match-link-parameters.md).
+
+This is a good first demonstration of the whole method because it iterates at **zero pain cost**
+— "the Start menu text looks bad" is visible to Matt, so the loop of change-a-setting,
+re-photograph-the-text, compare needs no exposure at all.
 
 ## Immediate next steps
 
@@ -49,12 +56,22 @@ Nothing yet. The repo was just set up.
 2. **Objective baseline, no human exposure required:** capture rolling-shutter video of
    every screen we own using the protocol in
    [protocols/rolling-shutter-pwm-test.md](protocols/rolling-shutter-pwm-test.md).
-3. **Config diff, zero-pain — now the clear top technical priority:** dump display/GPU
-   configuration from the work laptop and the new desktop and diff it, focusing on HDMI pixel
-   format negotiation and rendering settings, since the swap result points squarely there —
-   [interventions/proposed/config-diff-work-vs-desktop.md](interventions/proposed/config-diff-work-vs-desktop.md).
+3. **Read the link parameters off both machines — the clear top technical priority.** Colour
+   format, quantisation range, bit depth, HDR/ACM. Zero pain, an afternoon of work, and it
+   either finds the difference or rules out the best hypothesis we have.
+   [protocols/reading-link-parameters.md](protocols/reading-link-parameters.md) →
+   [interventions/proposed/match-link-parameters.md](interventions/proposed/match-link-parameters.md).
 4. **Then, and only then**, spend subjective test budget on the highest-expected-value
    intervention.
+
+## Known dead ends
+
+Recorded so they are not re-proposed:
+
+- **iPhone "Reduce Motion"** — tried autumn 2025, not enough
+  ([observation](observations/2025-10-00-iphone-reduce-motion-insufficient.md)). No specific
+  evidence that later iOS releases improved matters.
+- **Cable and port swaps** on the desktop — varied without noticed effect.
 
 ## Open decisions
 

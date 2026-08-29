@@ -10,10 +10,22 @@ us buying the same thing twice or forgetting that we already rejected something.
 
 - **Do not delete a device file when the device is gone.** Set `Status: disposed` or `returned`
   and keep it. A device we got rid of is still evidence.
-- **Measure before returning anything.** A rolling-shutter video, an EDID dump and a config dump
-  take under an hour, cost no exposure, and preserve most of a device's evidential value after
-  the hardware is gone. We already lost the same-model laptop comparison this way — see
-  [devices/personal-laptop-same-model.md](devices/personal-laptop-same-model.md).
+- **Capture identifiers before returning anything** — EDID dump, panel model, driver version,
+  config dump, plus a rolling-shutter video. Takes under an hour and costs no exposure.
+
+  Note the honest limitation: **this is not "measuring the trigger", because we have no
+  instrument known to correlate with it** (see
+  [../context/constraints.md](../context/constraints.md#the-measurement-gap)). Devices often
+  are not obviously different to the naked eye, and our one solid metric — PWM — is only one
+  axis of several.
+
+  The value is different and narrower: **identifiers let us join a device to knowledge we do
+  not have yet.** If we later learn that a particular panel is 6-bit+FRC, or that some metric
+  turns out to separate good devices from bad ones, a recorded panel model lets us apply that
+  retroactively to a device we no longer own. Without it, the device becomes permanently
+  uninformative — which is what happened with the returned laptop, where we now cannot even
+  name the panel that was clearly worse. Cheap insurance against future knowledge, not a
+  substitute for a metric we lack.
 - Devices that were rejected are the most valuable entries. Record *why*, precisely.
 - Record the **panel model**, not just the laptop model. Model families ship multiple panels —
   that is exactly how the second laptop went wrong.

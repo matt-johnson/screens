@@ -9,4 +9,4 @@ append-only). If a fact here changes, edit it and note the change in the commit 
 | [known-triggers.md](known-triggers.md) | Consolidated good/bad list across screens, lights, and motion |
 | [glossary.md](glossary.md) | PWM, temporal dithering, FRC, flicker index, and other terms used throughout |
 | [open-questions.md](open-questions.md) | Questions for Matt. The single highest-value file in the repo right now |
-| [constraints.md](constraints.md) | Budget, testing cost, and what we are and aren't willing to trade |
+| [constraints.md](constraints.md) | The measurement gap, budget, testing cost, and what we are and aren't willing to trade |

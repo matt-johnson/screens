@@ -49,6 +49,10 @@ something *not* matched. Candidates, roughly in order of suspicion:
 Not yet dumped. ditherig.exe has **not** been run on this machine yet (noting that the work
 laptop appears fine *without* it).
 
+Next action: read the link parameters per
+[../../protocols/reading-link-parameters.md](../../protocols/reading-link-parameters.md) and
+apply [../../interventions/proposed/match-link-parameters.md](../../interventions/proposed/match-link-parameters.md).
+
 ## Related
 
 - [../../interventions/proposed/config-diff-work-vs-desktop.md](../../interventions/proposed/config-diff-work-vs-desktop.md)

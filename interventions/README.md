@@ -44,6 +44,15 @@ tells you nothing about which part worked, and you will carry all of it forever.
 is a deliberate **"kitchen sink" bundle** used as a *screening* test — if the bundle does
 nothing, you have cheaply ruled out everything in it. If a bundle helps, bisect it.
 
+## Find the free observer
+
+The pattern worth hunting for in every intervention: **is there someone who can observe the
+effect without being harmed by it?** Matt can look at screens freely, so any symptom visible to
+him — text rendering, banding, colour fringing — can be iterated on at zero cost, with sweetie
+brought in only for final confirmation.
+[match-link-parameters.md](proposed/match-link-parameters.md) is the worked example: it turns
+"the Start menu text looks bad" into a change-photograph-compare loop that costs nothing.
+
 ## Template
 
 Copy [_template-intervention.md](_template-intervention.md).

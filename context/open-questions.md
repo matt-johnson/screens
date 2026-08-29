@@ -71,9 +71,9 @@ multiple panels.
   (Relevant because many monitors are flicker-free only above a brightness threshold.)
 - **C6.** Have night light / blue light filter / f.lux-style settings ever been tried, and did they
   help, hurt, or do nothing?
-- **C7.** Have **Reduce Motion** and **Reduce Transparency** been tried on the iPhone since the iOS 26
-  update? They are free, instantly reversible, and the closest thing to a partial revert
-  available on a device we cannot downgrade.
+- **C7.** *(answered 2026-08-29 — Reduce Motion was tried in autumn 2025 and was not enough.
+  See the [observation](../observations/2025-10-00-iphone-reduce-motion-insufficient.md). ID
+  retired; still open whether Reduce Transparency was tried separately.)*
 - **C8.** Roughly what makes up the ~$2k of devices already bought? Even a rough list prevents us
   re-recommending something already rejected.
 - **C9.** Are there any devices that were surprisingly *good* besides the Moto G — a specific TV,

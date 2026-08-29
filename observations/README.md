@@ -27,6 +27,7 @@ unknown, name the file with the recorded date, set `date: unknown`, and say so i
 
 | Observation | Why it matters |
 | --- | --- |
+| [2025-10-00-iphone-reduce-motion-insufficient.md](2025-10-00-iphone-reduce-motion-insufficient.md) | Negative result. Targeting UI animation specifically did not help the iOS 26 regression |
 | [2026-08-29-computer-swap-fixed-monitor.md](2026-08-29-computer-swap-fixed-monitor.md) | Monitor, cable and desk held fixed; only the source computer swapped. Constrains the problem to what the computer renders and transmits |
 
 Copy [_template-observation.md](_template-observation.md) to add one.

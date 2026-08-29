@@ -44,14 +44,21 @@ What that leaves us:
   screening future purchases. It costs no exposure to measure a phone.
 - **Still worth researching.** Understanding what iOS 26 changed in the rendering pipeline may
   generalise to what we should be looking for on the desktop, even though we can't test it here.
-- **Settings on the current version are still testable** — see Open below.
+## Settings already tried
+
+- **Reduce Motion — tried autumn 2025, not enough.**
+  [Observation](../../observations/2025-10-00-iphone-reduce-motion-insufficient.md). Do not
+  re-suggest. Weakly suggests the problem is not primarily UI animation, since targeting
+  animation specifically did not help.
+- **Reduce Transparency** — unrecorded whether it was tried separately.
+
+Whether later iOS releases improved things is unknown and **there is no specific evidence that
+they did**. Treat re-testing as a speculative test that costs exposure, not as a likely fix.
 
 ## Open
 
-- Was "Reduce Motion" / "Reduce Transparency" ever tried after the update? These are the
-  closest thing to a partial revert available, they are free, and they can be toggled back
-  instantly. Worth trying before writing the device off.
 - What iOS version was it on immediately before the update?
+- Was Reduce Transparency tried separately from Reduce Motion?
 
 ## Related
 

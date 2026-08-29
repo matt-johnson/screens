@@ -17,6 +17,46 @@ trigger. This means:
 
 See [../protocols/test-budget.md](../protocols/test-budget.md) for how to apply this.
 
+## The measurement gap
+
+**We do not have an instrument that is known to correlate with the trigger.** This is the
+central methodological problem of the project, and it is worth stating plainly because it
+quietly undermines otherwise-sensible plans.
+
+What we can measure well:
+
+- **PWM backlight flicker** — genuinely measurable, by rolling-shutter video (presence) and by
+  a flicker meter (frequency and modulation depth). On this axis we are in good shape.
+
+What we cannot currently measure:
+
+- **Temporal dithering.** A per-pixel, content-dependent effect. A flicker meter integrates
+  light over an area and will mostly average it away. Detecting it needs high-speed
+  pixel-level capture, and we have no validated method.
+- **"Image noise" in general** — the thing that makes the desktop's Start menu text look bad.
+  Partly visible to the naked eye, not currently quantified.
+- **Whatever else is actually going on.** Devices differ in ways not obviously visible, and we
+  do not know the full list of relevant axes.
+
+And the deeper problem: **even for the things we can measure, we have not established that the
+measurement predicts sweetie's response.** Two devices could have identical flicker profiles
+and different outcomes. The only validated instrument we have is sweetie's own response, which
+is precisely the expensive one.
+
+### What follows from this
+
+1. **Do not treat a clean instrument reading as a pass.** "No flicker detected" means "not this
+   mechanism", not "this screen is fine".
+2. **Actively work on closing the gap.** Any device where subjective response is known is an
+   opportunity to check whether a measurement tracks it. The Moto G (good) and the post-iOS-26
+   iPhone (bad) are the two anchors we have; measuring both is how we find out whether any
+   metric we can capture separates them. **If a metric cannot separate those two, it is not
+   the metric we need.**
+3. **Prefer differential tests over absolute ones.** We are much better placed to answer "what
+   differs between these two configurations" than "is this configuration good", and the swap
+   result gives us exactly that kind of question.
+4. **Capture identifiers, not just measurements** — see below.
+
 ## Money
 
 Money is available for things with a high likelihood of helping. The constraint is not budget
