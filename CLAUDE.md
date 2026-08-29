@@ -11,21 +11,21 @@ original brief, kept verbatim — do not edit it.
 
 - **This is a research log, not a codebase.** Prose quality matters. Write so that a
   non-technical reader (sweetie) can follow the parts that concern them.
-- **Never invent an observation.** Only write into `02-observations/` things that were
+- **Never invent an observation.** Only write into `observations/` things that were
   actually reported to you in this session or that you read elsewhere in the repo. If
-  you are speculating, it belongs in `03-research/` or an intervention's hypothesis.
-- **Cite research.** Anything in `03-research/` needs a source link and a retrieval date.
+  you are speculating, it belongs in `research/` or an intervention's hypothesis.
+- **Cite research.** Anything in `research/` needs a source link and a retrieval date.
   Vendor and forum claims about flicker are frequently wrong; say when a claim is
   unverified.
 - **Mark confidence.** Use High / Medium / Low explicitly rather than hedging in prose.
 - **Test budget is real.** Any suggestion that requires sweetie to look at a screen
   costs a migraine. Before proposing one, ask whether an instrument (rolling-shutter
   video, Opple Light Master, config dump) could answer the same question. See
-  [05-protocols/test-budget.md](05-protocols/test-budget.md).
+  [protocols/test-budget.md](protocols/test-budget.md).
 - **Update STATUS.md** whenever an intervention changes status, a belief's confidence
   changes, or a major observation lands. Update the `Last updated` date.
 - **Answered questions migrate.** When a question in
-  `00-context/open-questions.md` is answered, move the answer into the appropriate
+  `context/open-questions.md` is answered, move the answer into the appropriate
   context or inventory file and strike the question from the list.
 
 ## Conventions
@@ -36,13 +36,13 @@ original brief, kept verbatim — do not edit it.
   a file there.
 - Templates are `_template-*.md` and are copied, not edited, unless improving the
   template itself.
-- Interventions change status by `git mv` between `04-interventions/{proposed,active,adopted,retired}/`
+- Interventions change status by `git mv` between `interventions/{proposed,active,adopted,retired}/`
   so that the lifecycle is visible in git history. Update the `Status` field in the
   file's front matter in the same commit.
 
 ## Scripts
 
-`06-scripts/` is meant to be runnable on a fresh machine, possibly by a Claude Code
+`scripts/` is meant to be runnable on a fresh machine, possibly by a Claude Code
 install on a box that has never seen this repo before. Therefore:
 
 - Every script starts with a comment block: what it does, what it changes, how to undo it.

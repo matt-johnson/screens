@@ -13,14 +13,14 @@ record we re-run tests we have already run and forget results we have already pa
 | If you want to… | Go to |
 | --- | --- |
 | Know where things stand right now | [STATUS.md](STATUS.md) |
-| Understand the problem from scratch | [00-context/](00-context/) |
-| Know what hardware we have and its verdict | [01-inventory/](01-inventory/) |
-| Log something we noticed | [02-observations/](02-observations/) |
-| Read up on the technical background | [03-research/](03-research/) |
-| See what we're changing and testing | [04-interventions/](04-interventions/) |
-| Run a test the same way we ran it last time | [05-protocols/](05-protocols/) |
-| Configure a machine | [06-scripts/](06-scripts/) |
-| Find raw measurements | [07-data/](07-data/) |
+| Understand the problem from scratch | [context/](context/) |
+| Know what hardware we have and its verdict | [inventory/](inventory/) |
+| Log something we noticed | [observations/](observations/) |
+| Read up on the technical background | [research/](research/) |
+| See what we're changing and testing | [interventions/](interventions/) |
+| Run a test the same way we ran it last time | [protocols/](protocols/) |
+| Configure a machine | [scripts/](scripts/) |
+| Find raw measurements | [data/](data/) |
 
 The original problem statement, kept verbatim as a source document, is
 [initial-problem.txt](initial-problem.txt).
@@ -50,7 +50,7 @@ Everything else (inventory, protocols, scripts, data) supports those four.
 2. **Record negative results.** "We tried X and it made no difference" is one of the
    most valuable things in this repo, because it stops us buying X again.
 3. **Every test costs pain.** Do not propose a subjective test that could have been
-   an objective measurement. See [05-protocols/test-budget.md](05-protocols/test-budget.md).
+   an objective measurement. See [protocols/test-budget.md](protocols/test-budget.md).
 4. **Nothing is settled because it feels settled.** The work laptop being "fine" is a
    hypothesis, not a fact. Mark confidence levels honestly.
 5. **Date everything.** Use ISO dates (`2026-08-29`). Convert "last spring" to a date
