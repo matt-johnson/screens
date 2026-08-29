@@ -48,8 +48,10 @@ multiple panels.
 
 - **B1.** Work laptop: exact make, model, model number, and if obtainable the **panel model** (on
   Windows: `Get-WmiObject WmiMonitorID -Namespace root\wmi`, or Linux `edid-decode`).
-- **B2.** Do any purchase records or photos survive that would identify the panel in the returned
-  same-model laptop? Long shot, and only worth a few minutes.
+- **B2.** **What panel was in the returned same-model laptop?** Sweetie is believed to have
+  recorded this — it is how the difference was spotted. Worth chasing: a panel model is enough
+  to look up published PWM figures and native bit depth, which could name the property that
+  matters, from a device we no longer own.
 - **B3.** New desktop: exact make/model, CPU (which generation of Iris Xe), RAM, and whether the GPU
   is truly identical silicon to the work laptop's or just the same marketing name.
 - **B4.** External monitor: make, model, firmware version, and which of its picture modes / overdrive

@@ -76,8 +76,11 @@ clear win (the Moto G 2025). So:
   command-line tooling. Both people are experienced with computers.
 - **Requirements of the machine are minimal:** browser and text editor. Games are a
   nice-to-have, explicitly not urgent.
-- The work laptop may be IT-managed; assume we can read its configuration but may not be able
-  to change it.
+- **The work laptop is under corporate security policy.** We cannot run Claude on it, and should
+  not run non-trivial scripts on it either. **Reading values off built-in Windows GUI screens is
+  fine**, so every procedure that must touch the work laptop has to have a script-free path —
+  see [../protocols/worksheets/display-settings-worksheet.md](../protocols/worksheets/display-settings-worksheet.md).
+  Assume we can read its configuration by eye but may not be able to change it.
 - Windows Enterprise is in use on the desktop specifically so that policy-gated settings are
   reachable. Don't propose solutions that require Home-edition workarounds.
 

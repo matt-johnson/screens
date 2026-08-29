@@ -15,8 +15,11 @@
         Not applicable - nothing is changed. Delete the output file if unwanted.
 
     ADMIN REQUIRED
-        No. A few sections read more completely when elevated; unelevated they report an
-        error and the script continues.
+        No, but PREFER ELEVATED. Verified on 2026-08-29: unelevated, the
+        "GRAPHICS DRIVER DISPLAY CONFIGURATION" section fails with "Requested registry
+        access is not allowed". That section carries the HDR / advanced-colour state, which
+        is one of the things we most want, so run this from an Administrator PowerShell
+        where policy allows. Everything else works unelevated.
 
     WHAT IT CANNOT DO
         It does NOT reliably capture the negotiated colour format, quantisation range, or
@@ -29,8 +32,13 @@
         powershell -ExecutionPolicy Bypass -File dump-display-config.ps1 -OutFile C:\path\out.txt
 
     STATUS
-        Written 2026-08-29. NOT YET RUN ON WINDOWS - expect rough edges. Please record any
-        errors rather than working around them silently, so this can be fixed for next time.
+        Written and verified 2026-08-29 on Matt's personal laptop (Windows, WSL host).
+        Parses clean and all sections return data. Not yet run on the desktop or the work
+        laptop. Please record any errors rather than working around them silently.
+
+        DO NOT RUN THIS ON THE WORK LAPTOP without checking corporate policy first. There
+        is a script-free, GUI-only path for that machine - see
+        protocols/worksheets/display-settings-worksheet.md.
 #>
 
 [CmdletBinding()]
@@ -48,12 +56,21 @@ function Add-Section([string]$Name) {
     $out.Add("=" * 78)
 }
 
+# Registry values contain raw binary, which puts NUL and other control bytes into the output.
+# That makes the file count as "binary" to grep and diff - which defeats the entire purpose,
+# since diffing two machines is the only reason this script exists. Strip control characters
+# so the result stays a plain text file. (Found by running it, 2026-08-29.)
+function Remove-ControlChars([string]$Text) {
+    if ($null -eq $Text) { return "" }
+    return [regex]::Replace($Text, '[^\P{C}\r\n\t]', '.')
+}
+
 function Add-Value($Value) {
     if ($null -eq $Value) { $out.Add("  (no data)"); return }
     $text = ($Value | Format-List * | Out-String).Trim()
     if ([string]::IsNullOrWhiteSpace($text)) { $text = ($Value | Out-String).Trim() }
     if ([string]::IsNullOrWhiteSpace($text)) { $text = "  (empty)" }
-    $out.Add($text)
+    $out.Add((Remove-ControlChars $text))
 }
 
 function Add-Probe([string]$Name, [scriptblock]$Body) {
@@ -63,10 +80,19 @@ function Add-Probe([string]$Name, [scriptblock]$Body) {
 }
 
 # ------------------------------------------------------------------ machine identity
+$isAdmin = ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()
+           ).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+
 Add-Section "MACHINE"
 $out.Add("Computer name  : $env:COMPUTERNAME")
 $out.Add("Dumped at      : $(Get-Date -Format o)")
 $out.Add("Script version : 2026-08-29")
+$out.Add("Elevated       : $isAdmin")
+if (-not $isAdmin) {
+    $out.Add("")
+    $out.Add("  WARNING: not running as Administrator. The HDR / advanced-colour section")
+    $out.Add("  will fail. Re-run from an elevated PowerShell to capture it.")
+}
 
 Add-Probe "OS VERSION" {
     Get-CimInstance Win32_OperatingSystem |
@@ -139,7 +165,9 @@ try {
 
 # ------------------------------------------------------------------ HDR / colour management
 # AdvancedColorEnabled is the closest scriptable signal for HDR state. Confirm in the GUI.
-Add-Probe "GRAPHICS DRIVER DISPLAY CONFIGURATION (HDR / advanced colour)" {
+# NOTE: this section needs elevation. Unelevated it fails with "Requested registry access is
+# not allowed" - verified 2026-08-29. Re-run as Administrator to capture HDR state.
+Add-Probe "GRAPHICS DRIVER DISPLAY CONFIGURATION (HDR / advanced colour) [NEEDS ADMIN]" {
     Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Configuration' -Recurse -ErrorAction SilentlyContinue |
         ForEach-Object {
             $p = Get-ItemProperty $_.PSPath -ErrorAction SilentlyContinue

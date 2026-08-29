@@ -10,7 +10,7 @@
 | Field | Value |
 | --- | --- |
 | Make / model | Same model as the work laptop |
-| Panel model | **Unrecorded, and now unrecoverable** — the device was returned before its panel was identified |
+| Panel model | **Probably recorded — ask sweetie.** They knew to check the panel at the time and are believed to have written it down. Not yet retrieved into this repo |
 | Everything else | **TODO** if any purchase records or photos survive |
 
 ## Verdict rationale
@@ -19,23 +19,26 @@ Bought specifically to replicate the work laptop. Shipped with a **different pan
 "clearly worse". This is the cleanest natural experiment in the project so far: same chassis,
 same GPU, same OS, different panel → clearly different outcome.
 
-## Control value: lost
+## Control value: partly recoverable
 
-A known-bad machine otherwise identical to a known-good one would have been the cleanest
-experiment available — comparing panel EDIDs and flicker measurements could have named the
-panel property that matters directly. **The device was returned, so this experiment is closed.**
+The hardware is gone, so we cannot measure it. But **the panel model is probably still
+recorded** — sweetie knew to check the panel at the time, which is how the difference was
+spotted at all, and is believed to have written down which panel was the bad one.
 
-**Lesson, and the reason this file is kept:** the machine was returned before anything was
-measured off it. In future, **measure and dump the configuration of any device before returning
-it** — a rolling-shutter video, an EDID dump, and a config dump take under an hour and cost
-nothing, and they preserve most of the device's evidential value after the hardware is gone.
-This is cheap insurance and should be standard practice for every returnable purchase.
+That is worth retrieving, because a panel model is enough to look up published measurements.
+Notebookcheck and similar publish PWM frequency and modulation depth per panel, and panel
+datasheets state native bit depth and whether FRC is used. If the bad panel turns out to be
+6-bit+FRC and the work laptop's is native 8-bit, that is a direct, specific finding obtained
+from a device we no longer own — and a strong hypothesis for what to select on in future.
+
+**Action:** get the panel model from sweetie's records and put it here, along with the work
+laptop's for comparison. Zero cost, potentially high value. Tracked as question B2.
 
 ## Open
 
+- **What was the panel model?** Ask sweetie — believed recorded.
 - Was the badness ever attributed to something specific (PWM? dithering? resolution? coating?)
   or was it purely subjective?
-- Do any purchase records, order confirmations, or photos survive that would identify the panel?
 
 ## Related
 

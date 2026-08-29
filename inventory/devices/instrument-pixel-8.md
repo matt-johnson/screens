@@ -30,6 +30,17 @@ The Pixel 8's own OLED screen is itself a likely trigger and must not be used fo
 footage in front of sweetie. Review footage on a known-tolerable screen or transfer it to a
 computer.
 
+## Validation status: UNTESTED
+
+We have not established that this method can see the thing that matters. The test is whether it
+can distinguish the Moto G from the post-iOS-26 iPhone — see
+[../../protocols/instrument-validation.md](../../protocols/instrument-validation.md). **Run this
+before relying on any rolling-shutter result.** It costs nothing and we own both devices.
+
+There is a real chance it fails: both are LCDs with possibly similar backlight behaviour, and
+the camera mostly sees backlight modulation rather than rendering. A failure would be an
+important finding about our tooling, not a wasted afternoon.
+
 ## Protocol
 
 [../../protocols/rolling-shutter-pwm-test.md](../../protocols/rolling-shutter-pwm-test.md)

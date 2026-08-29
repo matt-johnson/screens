@@ -23,9 +23,10 @@ us buying the same thing twice or forgetting that we already rejected something.
   not have yet.** If we later learn that a particular panel is 6-bit+FRC, or that some metric
   turns out to separate good devices from bad ones, a recorded panel model lets us apply that
   retroactively to a device we no longer own. Without it, the device becomes permanently
-  uninformative — which is what happened with the returned laptop, where we now cannot even
-  name the panel that was clearly worse. Cheap insurance against future knowledge, not a
-  substitute for a metric we lack.
+  uninformative. The returned laptop is the near-miss: the hardware is gone, but because
+  sweetie thought to note the panel model, it is probably still recoverable from their records —
+  and a panel model alone is enough to look up published PWM figures and native bit depth.
+  Cheap insurance against future knowledge, not a substitute for a metric we lack.
 - Devices that were rejected are the most valuable entries. Record *why*, precisely.
 - Record the **panel model**, not just the laptop model. Model families ship multiple panels —
   that is exactly how the second laptop went wrong.
@@ -51,6 +52,7 @@ us buying the same thing twice or forgetting that we already rejected something.
 | [external-monitor.md](devices/external-monitor.md) | Deliberately chosen low-flicker | tolerable |
 | [phone-moto-g-2025.md](devices/phone-moto-g-2025.md) | Daily driver; our clearest positive | good |
 | [phone-iphone-lcd.md](devices/phone-iphone-lcd.md) | Good → unusable after iOS 26; **cannot downgrade** | bad |
+| [matt-laptop-oled.md](devices/matt-laptop-oled.md) | Matt's machine; OLED, reportedly not bad — untested | unknown |
 | [instrument-pixel-8.md](devices/instrument-pixel-8.md) | Rolling-shutter flicker camera | instrument |
 | [instrument-opple-light-master.md](devices/instrument-opple-light-master.md) | Flicker meter (not yet acquired) | instrument |
 
