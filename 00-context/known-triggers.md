@@ -27,6 +27,11 @@ a screen is not a fix and may make PWM worse.
 | General image noise | **Bad** | Medium | Subjective; "start menu text is visibly pretty bad" on the new desktop |
 | Cable type (HDMI/DP/etc.) | No obvious effect | Low | Varied deliberately, no difference noticed. Absence of evidence only |
 | Port used | No obvious effect | Low | Same as above |
+| **The source computer driving a fixed monitor** | **Matters** | Medium | Swap test with monitor, cable and desk fixed — [observation](../02-observations/2026-08-29-computer-swap-fixed-monitor.md). Unblinded, "not 100% trusted" |
+
+The last row is the most constraining thing in this table. Because the monitor, cable, and
+physical setup were all held constant, the difference has to lie in what the computer renders
+or in how it negotiates the link — not in the panel, the cable, or the desk.
 
 ## Motion and content
 

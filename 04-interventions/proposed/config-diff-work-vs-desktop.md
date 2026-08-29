@@ -23,7 +23,30 @@ This is the highest-value zero-pain action available on the hardware we already 
 nothing but time, requires no exposure, and every candidate it surfaces becomes a cheap,
 targeted intervention instead of a guess.
 
-Specific things the diff should catch:
+**The swap observation makes this sharper.** With the monitor, HDMI cable, and physical setup
+all held fixed and only the source computer changed, the outcome still differed —
+[observation](../../02-observations/2026-08-29-computer-swap-fixed-monitor.md). So the
+difference is necessarily in what the computer *renders* or what it *transmits*. Both are fully
+readable from software. We are no longer searching a wide space; we are diffing two
+configurations that we already know must differ somewhere relevant.
+
+### Prime suspect: HDMI pixel format negotiation
+
+Worth calling out separately because it is easy to overlook and fits the evidence well. Over
+the *same* cable into the *same* monitor, two different source computers can negotiate
+different link parameters:
+
+- **Colour format:** RGB vs YCbCr 4:4:4 vs 4:2:2 vs 4:2:0. Anything other than RGB 4:4:4
+  involves chroma subsampling and colour-space conversion — which visibly degrades text and is
+  a plausible source of the "Start menu text is visibly pretty bad" observation.
+- **Quantisation range:** full (0–255) vs limited (16–235). A mismatch forces a rescale of every
+  pixel value, and rescaling is exactly the operation that gets dithered.
+- **Bit depth:** 8 vs 10 vs 12-bit output, and whether the GPU dithers to reach it.
+
+A laptop driving an external display and a small-form-factor desktop driving the same display
+routinely land on different defaults here. This is the first thing to read on both machines.
+
+### Other things the diff should catch
 
 - **HDR / Auto Colour Management (ACM)** state — changes the whole composition pipeline.
 - **Colour profile / ICC** assigned to each display, and whether it is being actively applied.
@@ -72,10 +95,13 @@ laptop.
 **Success:** a committed, side-by-side diff of both machines, and at least one concrete
 candidate difference promoted to its own intervention.
 
-**Failure:** the two machines are configured identically in every readable respect. That would
-be a genuinely important negative result — it would push suspicion onto non-graphics factors
-(desk setup, posture, session length, viewing distance) or onto the premise that the work
-laptop is fine at all.
+**Failure:** the two machines are configured identically in every readable respect. Given that
+the swap test says something about the source computer must differ, an identical diff would be
+genuinely surprising and would push suspicion onto either (a) something not exposed by software
+queries, such as analogue signal quality or the GPU's actual dithering behaviour, which would
+need measurement rather than a config read, or (b) the premise itself — that the work laptop is
+not really better, and the swap result was expectation. Either way, an identical diff is a
+strong result, not a wasted effort.
 
 ## Results
 

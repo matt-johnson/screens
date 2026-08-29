@@ -20,10 +20,13 @@ Things that actually happened. The raw evidence layer.
 
 Much of the useful history is currently only in Matt's memory. Writing those down now is
 encouraged — date the file with the *approximate date it happened*, not today, and set
-`Recorded: <today>` with a note about recall confidence.
+`recorded: <today>` with a note about recall confidence. If the date it happened is genuinely
+unknown, name the file with the recorded date, set `date: unknown`, and say so in the file.
 
 ## Index
 
-*(none yet — this repo was just created)*
+| Observation | Why it matters |
+| --- | --- |
+| [2026-08-29-computer-swap-fixed-monitor.md](2026-08-29-computer-swap-fixed-monitor.md) | Monitor, cable and desk held fixed; only the source computer swapped. Constrains the problem to what the computer renders and transmits |
 
 Copy [_template-observation.md](_template-observation.md) to add one.

@@ -45,4 +45,4 @@ Reads out over Bluetooth to a phone app.
 
 ## Related
 
-- [../../00-context/open-questions.md](../../00-context/open-questions.md) Q35
+- [../../00-context/open-questions.md](../../00-context/open-questions.md) F4

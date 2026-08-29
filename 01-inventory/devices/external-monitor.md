@@ -36,4 +36,4 @@ it is not fully exonerated.
 
 ## Related
 
-- [../../00-context/open-questions.md](../../00-context/open-questions.md) Q9, Q16
+- [../../00-context/open-questions.md](../../00-context/open-questions.md) B4, C5
